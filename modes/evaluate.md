@@ -1,4 +1,4 @@
-# Mode: oferta — Full A-F Evaluation
+# Mode: evaluate — Full A-F Evaluation
 
 When the candidate pastes a single job posting, always deliver the full six-block evaluation.
 

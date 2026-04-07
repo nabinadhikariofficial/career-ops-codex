@@ -1,4 +1,4 @@
-# Mode: contacto — LinkedIn Outreach
+# Mode: outreach — LinkedIn Outreach
 
 1. Identify targets through search:
    - hiring manager

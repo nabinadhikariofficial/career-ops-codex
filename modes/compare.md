@@ -1,4 +1,4 @@
-# Mode: ofertas — Multi-Offer Comparison
+# Mode: compare — Multi-Offer Comparison
 
 Compare multiple roles with a weighted 10-dimension matrix.
 

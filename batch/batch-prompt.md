@@ -56,7 +56,7 @@ Rules:
 
 ### Step 2 — Run The A-F Evaluation
 
-Use the same logic as `modes/oferta.md`:
+Use the same logic as `modes/evaluate.md`:
 
 - detect archetype
 - summarize the role

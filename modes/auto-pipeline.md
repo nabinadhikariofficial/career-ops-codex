@@ -16,7 +16,7 @@ If the input is **raw JD text**, use it directly.
 
 ## Step 1 — Run The A-F Evaluation
 
-Execute the full evaluation defined in `modes/oferta.md`.
+Execute the full evaluation defined in `modes/evaluate.md`.
 
 ## Step 2 — Save The Report
 
@@ -26,7 +26,7 @@ Write the full report to:
 reports/{###}-{company-slug}-{YYYY-MM-DD}.md
 ```
 
-Use the report format defined in `modes/oferta.md`.
+Use the report format defined in `modes/evaluate.md`.
 
 ## Step 3 — Generate The PDF
 

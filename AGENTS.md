@@ -134,14 +134,14 @@ Examples:
 Map requests to these mode files:
 
 - pasted JD or URL -> `modes/auto-pipeline.md`
-- evaluate a role -> `modes/oferta.md`
-- compare roles -> `modes/ofertas.md`
+- evaluate a role -> `modes/evaluate.md`
+- compare roles -> `modes/compare.md`
 - generate or refresh PDF -> `modes/pdf.md`
 - scan portals -> `modes/scan.md`
 - process URL inbox -> `modes/pipeline.md`
 - fill application answers -> `modes/apply.md`
 - tracker and statuses -> `modes/tracker.md`
-- outreach -> `modes/contacto.md`
+- outreach -> `modes/outreach.md`
 - company research -> `modes/deep.md`
 - course or cert evaluation -> `modes/training.md`
 - portfolio project evaluation -> `modes/project.md`

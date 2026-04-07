@@ -90,4 +90,4 @@ If the user confirms the application was submitted:
 
 1. update the tracker from `Evaluated` to `Applied`
 2. save the final answers into the report
-3. suggest LinkedIn outreach next
+3. suggest LinkedIn outreach next using `modes/outreach.md`
