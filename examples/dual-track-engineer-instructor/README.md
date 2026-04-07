@@ -23,6 +23,11 @@ This folder shows how to:
 
 The persona is fictional (`Sam Rivera <sam@example.com>`). Do not copy values directly -- adapt them.
 
+The active resume pipeline in the main repo is LaTeX-based:
+- `main.tex` controls the exact resume format
+- `resume-data/default.json` stores the default structured resume content
+- `build-resume.sh` compiles the final PDF
+
 ---
 
 ## When to use the dual-track pattern

@@ -1,4 +1,8 @@
 # Personal data (user fills these)
+cv.md
+main.tex
+article-digest.md
+interview-prep/story-bank.md
 data/applications.md
 data/pipeline.md
 data/scan-history.tsv
@@ -11,9 +15,12 @@ batch/logs/*
 batch/batch-state.tsv
 batch/batch-input.tsv
 batch/tracker-additions/*.tsv
+batch/tracker-additions/merged/*.tsv
 !batch/tracker-additions/.gitkeep
 jds/*
 !jds/.gitkeep
+resume-data/*.json
+!resume-data/.gitkeep
 
 # User config and customization (never auto-updated)
 config/profile.yml

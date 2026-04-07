@@ -33,14 +33,15 @@ Copy from `templates/portals.example.yml` and customize:
 3. **search_queries**: WebSearch queries for job boards (Ashby, Greenhouse, Lever)
 4. **tracked_companies**: Companies to check directly
 
-## CV Template (templates/cv-template.html)
+## CV Template (`main.tex`)
 
-The HTML template uses these design tokens:
-- **Fonts**: Space Grotesk (headings) + DM Sans (body) -- self-hosted in `fonts/`
-- **Colors**: Cyan primary (`hsl(187,74%,32%)`) + Purple accent (`hsl(270,70%,45%)`)
-- **Layout**: Single-column, ATS-optimized
+The resume PDF now uses a LaTeX source of truth:
+- **Layout**: `main.tex`
+- **Structured content**: `resume-data/default.json`
+- **Build path**: `build-resume.sh`
 
-To customize fonts/colors, edit the CSS in the template. Update font files in `fonts/` if switching fonts.
+Use `main.tex` when you want to change spacing, typography, section rules, or overall layout.
+Use `resume-data/default.json` when you want to change content while preserving the exact format.
 
 ## Negotiation Scripts (modes/_shared.md)
 

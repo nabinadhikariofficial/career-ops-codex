@@ -41,7 +41,6 @@ System-layer files can be updated safely:
 - `batch/*`
 - `dashboard/*`
 - `templates/*`
-- `fonts/*`
 - `docs/*`
 
 Rule: when the user asks to customize archetypes, narrative, compensation targets, search preferences, or negotiation language, write those changes to `config/profile.yml` or `modes/_profile.md`, not to shared system files.

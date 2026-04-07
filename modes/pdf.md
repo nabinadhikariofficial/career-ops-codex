@@ -12,17 +12,23 @@
 6. Rewrite the Professional Summary using real evidence and JD keywords.
 7. Select the 3-4 most relevant projects.
 8. Reorder experience bullets by relevance.
-9. Build a competency grid from JD requirements.
-10. Inject keywords naturally into existing truthful accomplishments.
-11. Generate HTML from `templates/cv-template.html`.
-12. Write the HTML to `/tmp/cv-candidate-{company}.html`.
-13. Run:
+9. Inject keywords naturally into existing truthful accomplishments.
+10. Apply those changes in either:
+   - `main.tex` for direct LaTeX editing
+   - `resume-data/default.json` for data-driven generation into the same LaTeX format
+11. Run:
 
 ```bash
-node generate-pdf.mjs /tmp/cv-candidate-{company}.html output/cv-candidate-{company}-{YYYY-MM-DD}.pdf --format={letter|a4}
+./build-resume.sh main.tex output/cv-candidate-{company}-{YYYY-MM-DD}.pdf
 ```
 
-14. Report:
+or
+
+```bash
+./build-resume.sh resume-data/default.json output/cv-candidate-{company}-{YYYY-MM-DD}.pdf
+```
+
+12. Report:
    - PDF path
    - page count
    - keyword coverage estimate
@@ -38,11 +44,9 @@ node generate-pdf.mjs /tmp/cv-candidate-{company}.html output/cv-candidate-{comp
 
 ## Design Rules
 
-- Space Grotesk for headings
-- DM Sans for body copy
-- single-column recruiter-friendly layout
-- clean white background
-- concise, dense, readable content
+- `main.tex` is the visual source of truth
+- preserve the exact LaTeX layout and spacing unless the user explicitly asks to redesign it
+- keep the output single-column, ATS-friendly, dense, and readable
 
 ## Ethical Keyword Injection
 
@@ -50,9 +54,9 @@ node generate-pdf.mjs /tmp/cv-candidate-{company}.html output/cv-candidate-{comp
 - never add skills the candidate does not have
 - prefer exact JD vocabulary when it truthfully matches the work
 
-## Template Placeholders
+## Template Source
 
-Use the existing placeholders in `cv-template.html` and render all visible content in English.
+Use `main.tex` as the canonical visual template. If generating from structured data, render via `resume-data/default.json` into the same layout and keep all visible content in English.
 
 ## Post-Generation
 

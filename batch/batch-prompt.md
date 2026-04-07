@@ -22,8 +22,9 @@ Read these before evaluating:
 | Profile | `config/profile.yml` | always |
 | User profile context | `modes/_profile.md` | always |
 | Proof points | `article-digest.md` | if present |
-| PDF template | `templates/cv-template.html` | for PDF generation |
-| PDF generator | `generate-pdf.mjs` | for PDF generation |
+| PDF template | `main.tex` | visual source of truth |
+| Resume data | `resume-data/default.json` | structured content source when using data-driven generation |
+| PDF builder | `build-resume.sh` | for PDF generation |
 
 Rules:
 
@@ -103,19 +104,13 @@ Then include sections:
 
 1. Extract 15-20 keywords from the JD.
 2. Keep the document in English.
-3. Choose paper size:
-   - US/Canada -> `letter`
-   - elsewhere -> `a4`
-4. Tailor the Professional Summary, project selection, bullet order, and competency grid.
-5. Render HTML from `templates/cv-template.html`.
-6. Write temporary HTML to `/tmp/cv-candidate-{company-slug}.html`.
-7. Run:
+3. Tailor either `main.tex` directly or `resume-data/default.json`, but preserve the exact visual format defined by `main.tex`.
+4. Run:
 
 ```bash
-node generate-pdf.mjs \
-  /tmp/cv-candidate-{company-slug}.html \
-  output/cv-candidate-{company-slug}-{{DATE}}.pdf \
-  --format={letter|a4}
+./build-resume.sh \
+  main.tex \
+  output/cv-candidate-{company-slug}-{{DATE}}.pdf
 ```
 
 ### Step 5 — Write The Tracker TSV

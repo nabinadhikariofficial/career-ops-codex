@@ -20,6 +20,7 @@ These files contain your personal data, customizations, and work product. Update
 | `reports/*` | Your evaluation reports |
 | `output/*` | Your generated PDFs |
 | `jds/*` | Your saved job descriptions |
+| `resume-data/*.json` | Your structured resume content and role-specific variants |
 
 ## System Layer (safe to auto-update)
 
@@ -48,7 +49,6 @@ These files contain system logic, scripts, templates, and instructions that impr
 | `batch/batch-runner.sh` | Batch orchestrator |
 | `dashboard/*` | Go TUI dashboard |
 | `templates/*` | Base templates |
-| `fonts/*` | Self-hosted fonts |
 | `config/profile.examples.yml` | Profile template |
 | `docs/*` | Documentation |
 | `VERSION` | Current version number |

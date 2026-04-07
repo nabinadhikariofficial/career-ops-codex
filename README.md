@@ -5,7 +5,7 @@
 ![Codex CLI](https://img.shields.io/badge/Codex_CLI-0A0A0A?style=flat&logo=openai&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
 ---
@@ -45,8 +45,7 @@ This is a quality filter, not a spray-and-pray system. The default posture is to
 ```bash
 git clone https://github.com/santifer/career-ops.git
 cd career-ops
-npm install
-npx playwright install chromium
+brew install tectonic
 
 cp config/profile.examples.yml config/profile.yml
 cp templates/portals.example.yml portals.yml
@@ -77,6 +76,23 @@ draft outreach for this company    -> create LinkedIn outreach
 run the batch pipeline             -> process many roles in parallel
 ```
 
+## Resume Build Paths
+
+The repo now supports two LaTeX-based resume flows that preserve the exact visual format from `main.tex`:
+
+- `main.tex` -> direct source-of-truth LaTeX resume
+- `resume-data/default.json` -> data-driven resume content rendered into the same LaTeX structure
+
+Commands:
+
+```bash
+./build-resume.sh main.tex output/main.pdf
+./build-resume.sh resume-data/default.json output/main-from-json.pdf
+npm run pdf
+npm run pdf:data
+npm run resume:sync
+```
+
 ## Workflow
 
 ```text
@@ -105,14 +121,14 @@ career-ops/
 ├── reports/
 ├── output/
 ├── templates/
-├── fonts/
+├── resume-data/
 └── docs/
 ```
 
 ## Tech Stack
 
 - Agent: Codex CLI with `AGENTS.md`
-- PDF: Playwright + HTML template
+- PDF: LaTeX (`main.tex`) compiled with Tectonic
 - Scanner: career pages, ATS endpoints, public web search
 - Dashboard: Go + Bubble Tea + Lipgloss
 - Data: Markdown, YAML, TSV

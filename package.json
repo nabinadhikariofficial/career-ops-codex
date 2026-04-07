@@ -7,7 +7,9 @@
     "normalize": "node normalize-statuses.mjs",
     "dedup": "node dedup-tracker.mjs",
     "merge": "node merge-tracker.mjs",
-    "pdf": "node generate-pdf.mjs",
+    "pdf": "./build-resume.sh",
+    "pdf:data": "./build-resume.sh resume-data/default.json output/main.pdf",
+    "resume:sync": "node sync-cv-to-resume-data.mjs cv.md resume-data/default.json",
     "sync-check": "node cv-sync-check.mjs",
     "update:check": "node update-system.mjs check",
     "update": "node update-system.mjs apply",
@@ -20,8 +22,5 @@
     "type": "git",
     "url": "https://github.com/santifer/career-ops"
   },
-  "license": "MIT",
-  "dependencies": {
-    "playwright": "^1.58.1"
-  }
+  "license": "MIT"
 }

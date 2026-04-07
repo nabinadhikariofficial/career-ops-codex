@@ -3,7 +3,8 @@
 ## Prerequisites
 
 - [Codex CLI](https://developers.openai.com/codex) installed and configured
-- Node.js 18+ (for PDF generation and utility scripts)
+- Node.js 18+ (for utility scripts and JSON-driven resume generation)
+- `tectonic` (for LaTeX PDF generation from `main.tex`)
 - (Optional) Go 1.21+ (for the dashboard TUI)
 
 ## Quick Start (5 steps)
@@ -13,8 +14,7 @@
 ```bash
 git clone https://github.com/santifer/career-ops.git
 cd career-ops
-npm install
-npx playwright install chromium   # Required for PDF generation
+brew install tectonic
 ```
 
 ### 2. Configure your profile
@@ -71,6 +71,7 @@ Codex reads repo instructions from `AGENTS.md`, so keep the session rooted in th
 ```bash
 node cv-sync-check.mjs      # Check configuration
 node verify-pipeline.mjs     # Check pipeline integrity
+./build-resume.sh main.tex output/main.pdf   # Verify LaTeX resume build
 ```
 
 ## Build Dashboard (Optional)
