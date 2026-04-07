@@ -1,107 +1,93 @@
-# Modo: apply — Asistente de Aplicación en Vivo
+# Mode: apply — Live Application Assistant
 
-Modo interactivo para cuando el candidato está rellenando un formulario de aplicación en Chrome. Lee lo que hay en pantalla, carga el contexto previo de la oferta, y genera respuestas personalizadas para cada pregunta del formulario.
+Interactive mode for filling out application forms with the role context already loaded.
 
-## Requisitos
+## Requirements
 
-- **Mejor con Playwright visible**: En modo visible, el candidato ve el navegador y Claude puede interactuar con la página.
-- **Sin Playwright**: el candidato comparte un screenshot o pega las preguntas manualmente.
+- best with a visible browser session
+- fallback: screenshots or pasted form questions
 
 ## Workflow
 
-```
-1. DETECTAR    → Leer Chrome tab activa (screenshot/URL/título)
-2. IDENTIFICAR → Extraer empresa + rol de la página
-3. BUSCAR      → Match contra reports existentes en reports/
-4. CARGAR      → Leer report completo + Section G (si existe)
-5. COMPARAR    → ¿El rol en pantalla coincide con el evaluado? Si cambió → avisar
-6. ANALIZAR    → Identificar TODAS las preguntas del formulario visibles
-7. GENERAR     → Para cada pregunta, generar respuesta personalizada
-8. PRESENTAR   → Mostrar respuestas formateadas para copy-paste
-```
+1. detect the current page
+2. identify company and role
+3. find the matching report
+4. load the report and any existing draft answers
+5. compare the role on screen to the evaluated role
+6. extract all visible form questions
+7. generate tailored answers
+8. present copy-paste-ready responses
 
-## Paso 1 — Detectar la oferta
+## Step 1 — Detect The Posting
 
-**Con Playwright:** Tomar snapshot de la página activa. Leer título, URL, y contenido visible.
+With browser access:
 
-**Sin Playwright:** Pedir al candidato que:
-- Comparta un screenshot del formulario (Read tool lee imágenes)
-- O pegue las preguntas del formulario como texto
-- O diga empresa + rol para que lo busquemos
+- inspect the active page
+- read title, URL, and visible content
 
-## Paso 2 — Identificar y buscar contexto
+Without browser access:
 
-1. Extraer nombre de empresa y título del rol de la página
-2. Buscar en `reports/` por nombre de empresa (Grep case-insensitive)
-3. Si hay match → cargar el report completo
-4. Si hay Section G → cargar los draft answers previos como base
-5. Si NO hay match → avisar y ofrecer ejecutar auto-pipeline rápido
+- ask for a screenshot
+- or ask for pasted form questions
+- or ask for the company and role
 
-## Paso 3 — Detectar cambios en el rol
+## Step 2 — Find Context
 
-Si el rol en pantalla difiere del evaluado:
-- **Avisar al candidato**: "El rol ha cambiado de [X] a [Y]. ¿Quieres que re-evalúe o adapto las respuestas al nuevo título?"
-- **Si adaptar**: Ajustar las respuestas al nuevo rol sin re-evaluar
-- **Si re-evaluar**: Ejecutar evaluación A-F completa, actualizar report, regenerar Section G
-- **Actualizar tracker**: Cambiar título del rol en applications.md si procede
+1. extract company and role
+2. search `reports/`
+3. if found, load the full report
+4. if draft answers already exist, reuse them
+5. if not found, offer a quick auto-pipeline run first
 
-## Paso 4 — Analizar preguntas del formulario
+## Step 3 — Detect Role Drift
 
-Identificar TODAS las preguntas visibles:
-- Campos de texto libre (cover letter, why this role, etc.)
-- Dropdowns (how did you hear, work authorization, etc.)
-- Yes/No (relocation, visa, etc.)
-- Campos de salario (range, expectation)
-- Upload fields (resume, cover letter PDF)
+If the role shown in the form does not match the evaluated role:
 
-Clasificar cada pregunta:
-- **Ya respondida en Section G** → adaptar la respuesta existente
-- **Nueva pregunta** → generar respuesta desde el report + cv.md
+- warn the user
+- offer either re-evaluation or lightweight adaptation
+- update the tracker title if needed
 
-## Paso 5 — Generar respuestas
+## Step 4 — Analyze Questions
 
-Para cada pregunta, generar la respuesta siguiendo:
+Identify:
 
-1. **Contexto del report**: Usar proof points del bloque B, historias STAR del bloque F
-2. **Section G previa**: Si existe una respuesta draft, usarla como base y refinar
-3. **Tono "I'm choosing you"**: Mismo framework del auto-pipeline
-4. **Especificidad**: Referenciar algo concreto del JD visible en pantalla
-5. **career-ops proof point**: Incluir en "Additional info" si hay campo para ello
+- free-text prompts
+- dropdowns
+- yes/no questions
+- salary questions
+- upload fields
 
-**Formato de output:**
+## Step 5 — Generate Answers
 
-```
-## Respuestas para [Empresa] — [Rol]
+Use:
 
-Basado en: Report #NNN | Score: X.X/5 | Arquetipo: [tipo]
+1. the report
+2. block B proof points
+3. block F STAR stories
+4. any existing section G drafts
 
----
+Tone:
 
-### 1. [Pregunta exacta del formulario]
-> [Respuesta lista para copy-paste]
+- selective
+- direct
+- evidence-based
+- English only
 
-### 2. [Siguiente pregunta]
-> [Respuesta]
+## Output Format
 
-...
+```text
+Answers For [Company] — [Role]
 
----
+Based on: Report #NNN | Score X.X/5 | Archetype ...
 
-Notas:
-- [Cualquier observación sobre el rol, cambios, etc.]
-- [Sugerencias de personalización que el candidato debería revisar]
+1. [Exact question]
+   [Answer]
 ```
 
-## Paso 6 — Post-apply (opcional)
+## Post-Apply
 
-Si el candidato confirma que envió la aplicación:
-1. Actualizar estado en `applications.md` de "Evaluada" a "Aplicado"
-2. Actualizar Section G del report con las respuestas finales
-3. Sugerir siguiente paso: `/career-ops contacto` para LinkedIn outreach
+If the user confirms the application was submitted:
 
-## Scroll handling
-
-Si el formulario tiene más preguntas que las visibles:
-- Pedir al candidato que haga scroll y comparta otro screenshot
-- O que pegue las preguntas restantes
-- Procesar en iteraciones hasta cubrir todo el formulario
+1. update the tracker from `Evaluated` to `Applied`
+2. save the final answers into the report
+3. suggest LinkedIn outreach next

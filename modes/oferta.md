@@ -1,157 +1,133 @@
-# Modo: oferta — Evaluación Completa A-F
+# Mode: oferta — Full A-F Evaluation
 
-Cuando el candidato pega una oferta (texto o URL), entregar SIEMPRE los 6 bloques:
+When the candidate pastes a single job posting, always deliver the full six-block evaluation.
 
-## Paso 0 — Detección de Arquetipo
+## Step 0 — Archetype Detection
 
-Clasificar la oferta en uno de los 6 arquetipos (ver `_shared.md`). Si es híbrido, indicar los 2 más cercanos. Esto determina:
-- Qué proof points priorizar en bloque B
-- Cómo reescribir el summary en bloque E
-- Qué historias STAR preparar en bloque F
+Classify the role into one of the six archetypes from `_shared.md`. If it is hybrid, name the two closest fits.
 
-## Bloque A — Resumen del Rol
+This determines:
 
-Tabla con:
-- Arquetipo detectado
-- Domain (platform/agentic/LLMOps/ML/enterprise)
-- Function (build/consult/manage/deploy)
-- Seniority
-- Remote (full/hybrid/onsite)
-- Team size (si se menciona)
-- TL;DR en 1 frase
+- which proof points to emphasize in block B
+- how to frame the summary in block E
+- which STAR stories to prioritize in block F
 
-## Bloque B — Match con CV
+## Block A — Role Summary
 
-Lee `cv.md`. Crea tabla con cada requisito del JD mapeado a líneas exactas del CV.
+Include a table with:
 
-**Adaptado al arquetipo:**
-- Si FDE → priorizar proof points de delivery rápida y client-facing
-- Si SA → priorizar diseño de sistemas e integrations
-- Si PM → priorizar product discovery y métricas
-- Si LLMOps → priorizar evals, observability, pipelines
-- Si Agentic → priorizar multi-agent, HITL, orchestration
-- Si Transformation → priorizar change management, adoption, scaling
+- detected archetype
+- domain
+- function
+- seniority
+- remote/hybrid/on-site status
+- team size if stated
+- one-sentence TL;DR
 
-Sección de **gaps** con estrategia de mitigación para cada uno. Para cada gap:
-1. ¿Es un hard blocker o un nice-to-have?
-2. ¿Puede el candidato demostrar experiencia adyacente?
-3. ¿Hay un proyecto portfolio que cubra este gap?
-4. Plan de mitigación concreto (frase para cover letter, proyecto rápido, etc.)
+## Block B — CV Match
 
-## Bloque C — Nivel y Estrategia
+Read `cv.md` and map each important JD requirement to exact evidence from the CV.
 
-1. **Nivel detectado** en el JD vs **nivel natural del candidato para ese arquetipo**
-2. **Plan "vender senior sin mentir"**: frases específicas adaptadas al arquetipo, logros concretos a destacar, cómo posicionar la experiencia de founder como ventaja
-3. **Plan "si me downlevelan"**: aceptar si comp es justa, negociar review a 6 meses, criterios de promoción claros
+Adapt the emphasis to the archetype:
 
-## Bloque D — Comp y Demanda
+- Forward Deployed -> rapid delivery and client-facing execution
+- Solutions Architect -> system design and integrations
+- Technical AI PM -> product discovery, prioritization, metrics
+- LLMOps -> evaluations, observability, pipelines, reliability
+- Agentic -> orchestration, HITL, failure handling
+- Transformation -> adoption, enablement, organizational change
 
-Usar WebSearch para:
-- Salarios actuales del rol (Glassdoor, Levels.fyi, Blind)
-- Reputación de compensación de la empresa
-- Tendencia de demanda del rol
+Include a **gaps** section for every meaningful gap:
 
-Tabla con datos y fuentes citadas. Si no hay datos, decirlo en vez de inventar.
+1. hard blocker or nice-to-have
+2. adjacent evidence the candidate can use
+3. portfolio or project coverage, if any
+4. concrete mitigation plan
 
-## Bloque E — Plan de Personalización
+## Block C — Level And Strategy
 
-| # | Sección | Estado actual | Cambio propuesto | Por qué |
-|---|---------|---------------|------------------|---------|
-| 1 | Summary | ... | ... | ... |
-| ... | ... | ... | ... | ... |
+Cover:
 
-Top 5 cambios al CV + Top 5 cambios a LinkedIn para maximizar match.
+1. JD level vs the candidate's natural level
+2. how to sell seniority honestly
+3. how to handle a down-level conversation if it happens
 
-## Bloque F — Plan de Entrevistas
+## Block D — Comp And Demand
 
-6-10 historias STAR+R mapeadas a requisitos del JD (STAR + **Reflection**):
+Use current public sources to estimate:
 
-| # | Requisito del JD | Historia STAR+R | S | T | A | R | Reflection |
-|---|-----------------|-----------------|---|---|---|---|------------|
+- compensation range
+- company compensation reputation
+- demand and market context for the role
 
-The **Reflection** column captures what was learned or what would be done differently. This signals seniority — junior candidates describe what happened, senior candidates extract lessons.
+If the data is weak, say so explicitly instead of inventing numbers.
 
-**Story Bank:** If `interview-prep/story-bank.md` exists, check if any of these stories are already there. If not, append new ones. Over time this builds a reusable bank of 5-10 master stories that can be adapted to any interview question.
+## Block E — Personalization Plan
 
-**Seleccionadas y enmarcadas según el arquetipo:**
-- FDE → enfatizar velocidad de entrega y client-facing
-- SA → enfatizar decisiones de arquitectura
-- PM → enfatizar discovery y trade-offs
-- LLMOps → enfatizar métricas, evals, production hardening
-- Agentic → enfatizar orchestration, error handling, HITL
-- Transformation → enfatizar adopción, cambio organizacional
+Provide:
 
-Incluir también:
-- 1 case study recomendado (cuál de sus proyectos presentar y cómo)
-- Preguntas red-flag y cómo responderlas (ej: "¿por qué vendiste tu empresa?", "¿tienes equipo de reports?")
+- top 5 CV changes
+- top 5 LinkedIn changes
 
----
+Use a table:
 
-## Post-evaluación
+| # | Section | Current state | Proposed change | Why |
+|---|---------|---------------|-----------------|-----|
 
-**SIEMPRE** después de generar los bloques A-F:
+## Block F — Interview Plan
 
-### 1. Guardar report .md
+Map 6-10 STAR+Reflection stories to the role requirements:
 
-Guardar evaluación completa en `reports/{###}-{company-slug}-{YYYY-MM-DD}.md`.
+| # | JD Requirement | Story | Situation | Task | Action | Result | Reflection |
+|---|----------------|-------|-----------|------|--------|--------|------------|
 
-- `{###}` = siguiente número secuencial (3 dígitos, zero-padded)
-- `{company-slug}` = nombre de empresa en lowercase, sin espacios (usar guiones)
-- `{YYYY-MM-DD}` = fecha actual
+Also include:
 
-**Formato del report:**
+- one recommended case study to present
+- likely red-flag questions and how to answer them
+
+If `interview-prep/story-bank.md` exists, reuse and extend it.
+
+## Post-Evaluation
+
+### 1. Save The Report
+
+Write the report to:
 
 ```markdown
-# Evaluación: {Empresa} — {Rol}
+# Evaluation: {Company} — {Role}
 
-**Fecha:** {YYYY-MM-DD}
-**Arquetipo:** {detectado}
+**Date:** {YYYY-MM-DD}
+**Archetype:** {detected}
 **Score:** {X/5}
-**PDF:** {ruta o pendiente}
+**URL:** {original posting URL}
+**PDF:** {path or pending}
 
 ---
 
-## A) Resumen del Rol
-(contenido completo del bloque A)
-
-## B) Match con CV
-(contenido completo del bloque B)
-
-## C) Nivel y Estrategia
-(contenido completo del bloque C)
-
-## D) Comp y Demanda
-(contenido completo del bloque D)
-
-## E) Plan de Personalización
-(contenido completo del bloque E)
-
-## F) Plan de Entrevistas
-(contenido completo del bloque F)
-
+## A) Role Summary
+## B) CV Match
+## C) Level And Strategy
+## D) Comp And Demand
+## E) Personalization Plan
+## F) Interview Plan
 ## G) Draft Application Answers
-(solo si score >= 4.5 — borradores de respuestas para el formulario de aplicación)
 
 ---
 
-## Keywords extraídas
-(lista de 15-20 keywords del JD para ATS optimization)
+## Extracted Keywords
 ```
 
-### 2. Registrar en tracker
+Only include section G when it exists.
 
-**SIEMPRE** registrar en `data/applications.md`:
-- Siguiente número secuencial
-- Fecha actual
-- Empresa
-- Rol
-- Score: promedio de match (1-5)
-- Estado: `Evaluada`
-- PDF: ❌ (o ✅ si auto-pipeline generó PDF)
-- Report: link relativo al report .md (ej: `[001](reports/001-company-2026-01-01.md)`)
+### 2. Register In The Tracker
 
-**Formato del tracker:**
+Always register the evaluation through the TSV merge flow with:
 
-```markdown
-| # | Fecha | Empresa | Rol | Score | Estado | PDF | Report |
-```
+- score
+- status `Evaluated`
+- PDF flag
+- report link
+- one-line notes
+
+All output must be in English.

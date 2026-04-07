@@ -20,17 +20,29 @@ const APPS_FILE = existsSync(join(CAREER_OPS, 'data/applications.md'))
 const DRY_RUN = process.argv.includes('--dry-run');
 
 // Status advancement order (higher = more advanced in pipeline)
-// Aplicado > Rechazado because active application > terminal state
 const STATUS_RANK = {
-  'no aplicar': 0,
-  'descartado': 0,
-  'rechazado': 1,  // Terminal — below active states
-  'evaluada': 2,
-  'aplicado': 3,
-  'respondido': 4,
-  'entrevista': 5,
-  'oferta': 6,
+  'skip': 0,
+  'discarded': 0,
+  'rejected': 1,
+  'evaluated': 2,
+  'applied': 3,
+  'responded': 4,
+  'interview': 5,
+  'offer': 6,
 };
+
+function canonicalizeStatus(status) {
+  const s = status.toLowerCase().trim();
+  if (s.includes('no aplicar') || s.includes('no_aplicar') || s === 'skip' || s.includes('geo blocker')) return 'skip';
+  if (s.includes('discarded') || s.includes('descartado') || s === 'descartada' || s === 'cerrada' || s === 'cancelada') return 'discarded';
+  if (s.includes('rejected') || s.includes('rechazado') || s === 'rechazada') return 'rejected';
+  if (s.includes('evaluated') || s.includes('evaluada') || s === 'condicional' || s === 'hold' || s === 'evaluar' || s === 'verificar') return 'evaluated';
+  if (s.includes('applied') || s.includes('aplicado') || s === 'enviada' || s === 'aplicada' || s === 'sent') return 'applied';
+  if (s.includes('responded') || s.includes('respondido')) return 'responded';
+  if (s.includes('interview') || s.includes('entrevista')) return 'interview';
+  if (s.includes('offer') || s.includes('oferta')) return 'offer';
+  return s;
+}
 
 function normalizeCompany(name) {
   return name.toLowerCase()
@@ -139,10 +151,10 @@ for (const [company, companyEntries] of groups) {
     const keeper = cluster[0];
 
     // Check if any removed entry has more advanced status
-    let bestStatusRank = STATUS_RANK[keeper.status.toLowerCase()] || 0;
+    let bestStatusRank = STATUS_RANK[canonicalizeStatus(keeper.status)] || 0;
     let bestStatus = keeper.status;
     for (let k = 1; k < cluster.length; k++) {
-      const rank = STATUS_RANK[cluster[k].status.toLowerCase()] || 0;
+      const rank = STATUS_RANK[canonicalizeStatus(cluster[k].status)] || 0;
       if (rank > bestStatusRank) {
         bestStatusRank = rank;
         bestStatus = cluster[k].status;

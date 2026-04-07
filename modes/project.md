@@ -1,30 +1,28 @@
-# Modo: project — Evaluación de Proyecto Portfolio
+# Mode: project — Portfolio Project Evaluation
 
-Scoring 6 dimensiones (1-5):
+Score a project idea across six dimensions:
 
-| Dimensión | Peso | 5 = ... | 1 = ... |
-|-----------|------|---------|---------|
-| Señal para roles target | 25% | Directamente demuestra skill del JD | No relacionado |
-| Unicidad | 20% | Nadie ha hecho esto | Todo el mundo lo tiene |
-| Demo-ability | 20% | Live demo en 2 min | Solo código, no visual |
-| Potencial de métricas | 15% | Métricas claras (latency, cost, accuracy) | Sin métricas posibles |
-| Tiempo a MVP | 10% | 1 semana | 3+ meses |
-| Potencial de historia STAR | 10% | Historia rica con trade-offs | Solo implementación |
+| Dimension | Weight | 5 Means | 1 Means |
+|-----------|--------|---------|---------|
+| Signal for target roles | 25% | directly proves target skills | unrelated |
+| Uniqueness | 20% | strong differentiation | generic |
+| Demo quality | 20% | compelling demo in 2 minutes | hard to show |
+| Metric potential | 15% | clear measurable outcomes | weak metrics |
+| Time to MVP | 10% | about 1 week | 3+ months |
+| STAR-story potential | 10% | rich tradeoff story | just implementation |
 
-## Requisitos de "Interview Pack"
+## Interview Pack Requirements
 
-Para cada proyecto aprobado:
-1. **One-pager**: producto + arquitectura + métricas + plan de evaluación
-2. **Demo**: URL live o walkthrough grabado de 2 min
-3. **Postmortem**: qué funcionó, qué no, mitigaciones
+For each approved project:
 
-## Plan 80/20
+1. one-pager
+2. live demo or short walkthrough
+3. short postmortem
 
-- Semana 1 → MVP con métrica core
-- Semana 2 → polish + interview pack
+## Verdicts
 
-## Veredictos
+- `BUILD`
+- `SKIP`
+- `PIVOT TO ...`
 
-- **CONSTRUIR** → plan con milestones semanales
-- **SKIP** → por qué y qué hacer en su lugar
-- **PIVOTAR A [alternativa]** → variante más impactante
+All recommendations and plans must be in English.

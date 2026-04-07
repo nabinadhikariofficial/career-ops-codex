@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# career-ops batch runner — standalone orchestrator for claude -p workers
-# Reads batch-input.tsv, delegates each offer to a claude -p worker,
+# career-ops batch runner — standalone orchestrator for Codex/Claude workers
+# Reads batch-input.tsv, delegates each offer to a non-interactive worker,
 # tracks state in batch-state.tsv for resumability.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,11 +23,12 @@ DRY_RUN=false
 RETRY_FAILED=false
 START_FROM=0
 MAX_RETRIES=2
+AGENT_CLI="${CAREER_OPS_AGENT_CLI:-auto}"
 
 usage() {
   cat <<'USAGE'
-career-ops batch runner — process job offers in batch via claude -p workers
-Uses your default Claude model (Claude Max subscription).
+career-ops batch runner — process job offers in batch via Codex or Claude workers
+Defaults to Codex when available, otherwise Claude.
 
 Usage: batch-runner.sh [OPTIONS]
 
@@ -37,6 +38,7 @@ Options:
   --retry-failed       Only retry offers marked as "failed" in state
   --start-from N       Start from offer ID N (skip earlier IDs)
   --max-retries N      Max retry attempts per offer (default: 2)
+  --agent CLI          Worker CLI: auto | codex | claude (default: auto)
   -h, --help           Show this help
 
 Files:
@@ -56,8 +58,8 @@ Examples:
   # Retry only failed offers
   ./batch-runner.sh --retry-failed
 
-  # Process 2 at a time starting from ID 10
-  ./batch-runner.sh --parallel 2 --start-from 10
+  # Process 2 at a time starting from ID 10 with Codex workers
+  ./batch-runner.sh --parallel 2 --start-from 10 --agent codex
 USAGE
 }
 
@@ -69,10 +71,36 @@ while [[ $# -gt 0 ]]; do
     --retry-failed) RETRY_FAILED=true; shift ;;
     --start-from) START_FROM="$2"; shift 2 ;;
     --max-retries) MAX_RETRIES="$2"; shift 2 ;;
+    --agent) AGENT_CLI="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1"; usage; exit 1 ;;
   esac
 done
+
+resolve_agent_cli() {
+  case "$AGENT_CLI" in
+    auto)
+      if command -v codex &>/dev/null; then
+        AGENT_CLI="codex"
+      elif command -v claude &>/dev/null; then
+        AGENT_CLI="claude"
+      else
+        echo "ERROR: neither 'codex' nor 'claude' CLI found in PATH."
+        exit 1
+      fi
+      ;;
+    codex|claude)
+      if ! command -v "$AGENT_CLI" &>/dev/null; then
+        echo "ERROR: '$AGENT_CLI' CLI not found in PATH."
+        exit 1
+      fi
+      ;;
+    *)
+      echo "ERROR: invalid --agent value '$AGENT_CLI' (expected auto, codex, or claude)"
+      exit 1
+      ;;
+  esac
+}
 
 # Lock file to prevent double execution
 acquire_lock() {
@@ -99,6 +127,8 @@ trap release_lock EXIT
 
 # Validate prerequisites
 check_prerequisites() {
+  resolve_agent_cli
+
   if [[ ! -f "$INPUT_FILE" ]]; then
     echo "ERROR: $INPUT_FILE not found. Add offers first."
     exit 1
@@ -106,11 +136,6 @@ check_prerequisites() {
 
   if [[ ! -f "$PROMPT_FILE" ]]; then
     echo "ERROR: $PROMPT_FILE not found."
-    exit 1
-  fi
-
-  if ! command -v claude &>/dev/null; then
-    echo "ERROR: 'claude' CLI not found in PATH."
     exit 1
   fi
 
@@ -211,6 +236,13 @@ update_state() {
   mv "$tmp" "$STATE_FILE"
 }
 
+# Extract the first numeric score from a worker output file.
+extract_score() {
+  local file="$1"
+  [[ -f "$file" ]] || return 0
+  sed -nE 's/.*"score"[[:space:]]*:[[:space:]]*([0-9]+(\.[0-9]+)?).*/\1/p' "$file" | head -1
+}
+
 # Process a single offer
 process_offer() {
   local id="$1" url="$2" source="$3" notes="$4"
@@ -240,6 +272,8 @@ process_offer() {
   prompt="$prompt Batch ID: $id"
 
   local log_file="$LOGS_DIR/${report_num}-${id}.log"
+  local trace_file="$LOGS_DIR/${report_num}-${id}.trace.log"
+  local worker_input="$BATCH_DIR/.worker-input-${id}.md"
 
   # Prepare system prompt with placeholders resolved
   local resolved_prompt="$BATCH_DIR/.resolved-prompt-${id}.md"
@@ -251,25 +285,47 @@ process_offer() {
     -e "s|{{ID}}|${id}|g" \
     "$PROMPT_FILE" > "$resolved_prompt"
 
-  # Launch claude -p worker (uses default model from Claude Max subscription)
+  {
+    cat "$resolved_prompt"
+    printf '\n\n---\n\n'
+    printf 'Execute the batch workflow now.\n'
+    printf 'Offer URL: %s\n' "$url"
+    printf 'JD file: %s\n' "$jd_file"
+    printf 'Report number: %s\n' "$report_num"
+    printf 'Date: %s\n' "$date"
+    printf 'Batch ID: %s\n' "$id"
+    printf 'Write all repository changes directly in place and finish with the required JSON object on the last line of your final response.\n'
+  } > "$worker_input"
+
   local exit_code=0
-  claude -p \
-    --dangerously-skip-permissions \
-    --append-system-prompt-file "$resolved_prompt" \
-    "$prompt" \
-    > "$log_file" 2>&1 || exit_code=$?
+  if [[ "$AGENT_CLI" == "codex" ]]; then
+    codex exec \
+      --full-auto \
+      --cd "$PROJECT_DIR" \
+      --add-dir /tmp \
+      --output-last-message "$log_file" \
+      - < "$worker_input" > "$trace_file" 2>&1 || exit_code=$?
+  else
+    claude -p \
+      --dangerously-skip-permissions \
+      --append-system-prompt-file "$resolved_prompt" \
+      "$prompt" \
+      > "$log_file" 2> "$trace_file" || exit_code=$?
+  fi
 
   # Cleanup resolved prompt
-  rm -f "$resolved_prompt"
+  rm -f "$resolved_prompt" "$worker_input"
 
   local completed_at
   completed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
   if [[ $exit_code -eq 0 ]]; then
-    # Try to extract score from worker output
     local score="-"
     local score_match
-    score_match=$(grep -oP '"score":\s*[\d.]+' "$log_file" 2>/dev/null | head -1 | grep -oP '[\d.]+' || true)
+    score_match=$(extract_score "$log_file")
+    if [[ -z "$score_match" ]]; then
+      score_match=$(extract_score "$trace_file")
+    fi
     if [[ -n "$score_match" ]]; then
       score="$score_match"
     fi
@@ -279,7 +335,7 @@ process_offer() {
   else
     retries=$((retries + 1))
     local error_msg
-    error_msg=$(tail -5 "$log_file" 2>/dev/null | tr '\n' ' ' | cut -c1-200 || echo "Unknown error (exit code $exit_code)")
+    error_msg=$(tail -5 "$trace_file" "$log_file" 2>/dev/null | tr '\n' ' ' | cut -c1-200 || echo "Unknown error (exit code $exit_code)")
     update_state "$id" "$url" "failed" "$started_at" "$completed_at" "$report_num" "-" "$error_msg" "$retries"
     echo "    ❌ Failed (attempt $retries, exit code $exit_code)"
   fi
@@ -289,10 +345,10 @@ process_offer() {
 merge_tracker() {
   echo ""
   echo "=== Merging tracker additions ==="
-  node "$PROJECT_DIR/career-ops/merge-tracker.mjs"
+  node "$PROJECT_DIR/merge-tracker.mjs"
   echo ""
   echo "=== Verifying pipeline integrity ==="
-  node "$PROJECT_DIR/career-ops/verify-pipeline.mjs" || echo "⚠️  Verification found issues (see above)"
+  node "$PROJECT_DIR/verify-pipeline.mjs" || echo "⚠️  Verification found issues (see above)"
 }
 
 # Print summary
@@ -353,7 +409,7 @@ main() {
   fi
 
   echo "=== career-ops batch runner ==="
-  echo "Parallel: $PARALLEL | Max retries: $MAX_RETRIES"
+  echo "Agent: $AGENT_CLI | Parallel: $PARALLEL | Max retries: $MAX_RETRIES"
   echo "Input: $total_input offers"
   echo ""
 

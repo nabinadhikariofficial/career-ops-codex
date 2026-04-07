@@ -49,24 +49,18 @@ The negotiation section provides frameworks for salary discussions. Replace the 
 - Geographic arbitrage strategy
 - Pushback responses
 
-## Hooks (Optional)
+## Codex Integration (Optional)
 
-Career-ops can integrate with external systems via Claude Code hooks. Example hooks:
+Career-ops is prompt-driven. The Codex-native integration point is the repo-level `AGENTS.md` file plus any shell automation you add around `codex` or `batch/batch-runner.sh`.
 
-```json
-{
-  "hooks": {
-    "SessionStart": [{
-      "hooks": [{
-        "type": "command",
-        "command": "echo 'Career-ops session started'"
-      }]
-    }]
-  }
-}
-```
+Useful patterns:
 
-Save hooks in `.claude/settings.json`.
+- shell aliases that open Codex in this repo
+- scheduled scans via `cron` or `launchd`
+- CI jobs that run `batch/batch-runner.sh --agent codex`
+- local wrapper scripts that prefill common prompts
+
+If you want lifecycle hooks or deeper CLI automation, use Codex’s own configuration and keep those settings outside the repo.
 
 ## States (templates/states.yml)
 

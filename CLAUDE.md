@@ -1,3 +1,7 @@
+# Legacy Anthropic Instructions
+
+Codex users should follow `AGENTS.md`. This file is kept for Claude compatibility.
+
 # Career-Ops -- AI Job Search Pipeline
 
 ## Origin
@@ -64,7 +68,7 @@ AI-powered job search automation built on Claude Code: pipeline tracking, offer 
 **Before doing ANYTHING else, check if the system is set up.** Run these checks silently every time a session starts:
 
 1. Does `cv.md` exist?
-2. Does `config/profile.yml` exist (not just profile.example.yml)?
+2. Does `config/profile.yml` exist (not just profile.examples.yml)?
 3. Does `modes/_profile.md` exist (not just _profile.template.md)?
 4. Does `portals.yml` exist (not just templates/portals.example.yml)?
 
@@ -84,7 +88,7 @@ If `cv.md` is missing, ask:
 Create `cv.md` from whatever they provide. Make it clean markdown with standard sections (Summary, Experience, Projects, Education, Skills).
 
 #### Step 2: Profile (required)
-If `config/profile.yml` is missing, copy from `config/profile.example.yml` and then ask:
+If `config/profile.yml` is missing, copy from `config/profile.examples.yml` and then ask:
 > "I need a few details to personalize the system:
 > - Your full name and email
 > - Your location and timezone
@@ -155,18 +159,9 @@ This system is designed to be customized by YOU (Claude). When the user asks you
 - "Change the CV template design" → edit `templates/cv-template.html`
 - "Adjust the scoring weights" → edit `modes/_shared.md` and `batch/batch-prompt.md`
 
-### Language Modes
+### Language
 
-Default modes are in `modes/` (English). Additional language-specific modes are available:
-
-- **German (DACH market):** `modes/de/` — native German translations with DACH-specific vocabulary (13. Monatsgehalt, Probezeit, Kündigungsfrist, AGG, Tarifvertrag, etc.). Includes `_shared.md`, `angebot.md` (evaluation), `bewerben.md` (apply), `pipeline.md`.
-
-**When to use German modes:** If the user is targeting German-language job postings, lives in DACH, or asks for German output. Either:
-1. User says "use German modes" → read from `modes/de/` instead of `modes/`
-2. User sets `language.modes_dir: modes/de` in `config/profile.yml` → always use German modes
-3. You detect a German JD → suggest switching to German modes
-
-**When NOT to:** If the user applies to English-language roles, even at German companies, use the default English modes.
+This workspace is English-only. Keep reports, tracker updates, PDFs, outreach, and application answers in English.
 
 ### Skill Modes
 

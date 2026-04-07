@@ -1,57 +1,52 @@
-# Modo: pipeline — Inbox de URLs (Second Brain)
+# Mode: pipeline — URL Inbox
 
-Procesa URLs de ofertas acumuladas en `data/pipeline.md`. El usuario agrega URLs cuando quiera y luego ejecuta `/career-ops pipeline` para procesarlas todas.
+Process the pending job URLs stored in `data/pipeline.md`.
 
 ## Workflow
 
-1. **Leer** `data/pipeline.md` → buscar items `- [ ]` en la sección "Pendientes"
-2. **Para cada URL pendiente**:
-   a. Calcular siguiente `REPORT_NUM` secuencial (leer `reports/`, tomar el número más alto + 1)
-   b. **Extraer JD** usando Playwright (browser_navigate + browser_snapshot) → WebFetch → WebSearch
-   c. Si la URL no es accesible → marcar como `- [!]` con nota y continuar
-   d. **Ejecutar auto-pipeline completo**: Evaluación A-F → Report .md → PDF (si score >= 3.0) → Tracker
-   e. **Mover de "Pendientes" a "Procesadas"**: `- [x] #NNN | URL | Empresa | Rol | Score/5 | PDF ✅/❌`
-3. **Si hay 3+ URLs pendientes**, lanzar agentes en paralelo (Agent tool con `run_in_background`) para maximizar velocidad.
-4. **Al terminar**, mostrar tabla resumen:
+1. Read `data/pipeline.md`.
+2. Find unchecked items in `## Pending`.
+3. For each pending URL:
+   - calculate the next report number
+   - extract the JD
+   - mark inaccessible URLs with `[!]`
+   - run the full auto-pipeline
+   - move the item to `## Processed`
+4. If there are several pending URLs, use parallel work when supported.
+5. Show a summary table at the end.
 
-```
-| # | Empresa | Rol | Score | PDF | Acción recomendada |
-```
-
-## Formato de pipeline.md
+## Pipeline Format
 
 ```markdown
-## Pendientes
-- [ ] https://jobs.example.com/posting/123
-- [ ] https://boards.greenhouse.io/company/jobs/456 | Company Inc | Senior PM
-- [!] https://private.url/job — Error: login required
+## Pending
+- [ ] https://jobs.example.com/posting/123 | Company | Role
 
-## Procesadas
-- [x] #143 | https://jobs.example.com/posting/789 | Acme Corp | AI PM | 4.2/5 | PDF ✅
-- [x] #144 | https://boards.greenhouse.io/xyz/jobs/012 | BigCo | SA | 2.1/5 | PDF ❌
+## Processed
+- [x] #143 | https://jobs.example.com/posting/789 | Company | Role | 4.2/5 | PDF ✅
 ```
 
-## Detección inteligente de JD desde URL
+## JD Extraction
 
-1. **Playwright (preferido):** `browser_navigate` + `browser_snapshot`. Funciona con todas las SPAs.
-2. **WebFetch (fallback):** Para páginas estáticas o cuando Playwright no está disponible.
-3. **WebSearch (último recurso):** Buscar en portales secundarios que indexan el JD.
+Priority:
 
-**Casos especiales:**
-- **LinkedIn**: Puede requerir login → marcar `[!]` y pedir al usuario que pegue el texto
-- **PDF**: Si la URL apunta a un PDF, leerlo directamente con Read tool
-- **`local:` prefix**: Leer el archivo local. Ejemplo: `local:jds/linkedin-pm-ai.md` → leer `jds/linkedin-pm-ai.md`
+1. rendered page
+2. direct fetch
+3. search fallback
 
-## Numeración automática
+Special cases:
 
-1. Listar todos los archivos en `reports/`
-2. Extraer el número del prefijo (e.g., `142-medispend...` → 142)
-3. Nuevo número = máximo encontrado + 1
+- LinkedIn may require login
+- PDF URLs should be read directly
+- `local:` items should read the local file
 
-## Sincronización de fuentes
+## Source Sync
 
-Antes de procesar cualquier URL, verificar sync:
+Before processing:
+
 ```bash
 node cv-sync-check.mjs
 ```
-Si hay desincronización, advertir al usuario antes de continuar.
+
+Warn the user if the setup is out of sync.
+
+All summaries and notes must be in English.

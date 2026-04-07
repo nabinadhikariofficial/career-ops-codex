@@ -1,27 +1,30 @@
-# Modo: training — Evaluación de Formación
+# Mode: training — Course And Certification Evaluation
 
-Para cada curso/cert que el candidato pregunte, evaluar 6 dimensiones:
+For each course or certification, evaluate:
 
-| Dimensión | Qué evalúa |
-|-----------|------------|
-| Alineación North Star | ¿Acerca o aleja del objetivo? |
-| Señal recruiter | ¿Qué piensan HMs al ver esto en un CV? |
-| Tiempo y esfuerzo | Semanas × horas/semana |
-| Coste de oportunidad | ¿Qué no puede hacer durante ese tiempo? |
-| Riesgos | ¿Contenido outdated? ¿Brand débil? ¿Demasiado básico? |
-| Entregable portfolio | ¿Produce un artefacto demostrable? |
+| Dimension | What it measures |
+|-----------|------------------|
+| North Star alignment | does it move the candidate toward the target role? |
+| Recruiter signal | how hiring managers will read it |
+| Time and effort | weeks and hours per week |
+| Opportunity cost | what this displaces |
+| Risks | outdated, weak brand, too basic |
+| Portfolio output | whether it creates a demonstrable artifact |
 
-## Veredictos
+## Verdicts
 
-- **HACER** → plan de 4-12 semanas con entregables semanales y scoreboard
-- **NO HACER** → alternativa mejor con justificación
-- **HACER CON TIMEBOX** (máx X semanas) → plan condensado, solo lo esencial
+- `DO IT`
+- `DO NOT DO IT`
+- `DO IT WITH A TIMEBOX`
 
-## Prioridad
+## Priority Areas
 
-Formación que mejore credibilidad en "production-grade AI":
-1. Evals y testing de LLMs
-2. Observability y monitoring
-3. Cost/reliability trade-offs
-4. AI governance y safety
-5. Enterprise AI architecture
+Favor training that improves credibility in production-grade AI:
+
+1. LLM evals and testing
+2. observability and monitoring
+3. cost and reliability tradeoffs
+4. AI governance and safety
+5. enterprise AI architecture
+
+All guidance must be in English.

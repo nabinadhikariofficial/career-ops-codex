@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- [Claude Code](https://claude.ai/code) installed and configured
+- [Codex CLI](https://developers.openai.com/codex) installed and configured
 - Node.js 18+ (for PDF generation and utility scripts)
 - (Optional) Go 1.21+ (for the dashboard TUI)
 
@@ -20,7 +20,7 @@ npx playwright install chromium   # Required for PDF generation
 ### 2. Configure your profile
 
 ```bash
-cp config/profile.example.yml config/profile.yml
+cp config/profile.examples.yml config/profile.yml
 ```
 
 Edit `config/profile.yml` with your personal details: name, email, target roles, narrative, proof points.
@@ -44,25 +44,27 @@ Edit `portals.yml`:
 
 ### 5. Start using
 
-Open Claude Code in this directory:
+Open Codex in this directory:
 
 ```bash
-claude
+codex
 ```
 
 Then paste a job offer URL or description. Career-ops will automatically evaluate it, generate a report, create a tailored PDF, and track it.
+
+Codex reads repo instructions from `AGENTS.md`, so keep the session rooted in this directory.
 
 ## Available Commands
 
 | Action | How |
 |--------|-----|
 | Evaluate an offer | Paste a URL or JD text |
-| Search for offers | `/career-ops scan` |
-| Process pending URLs | `/career-ops pipeline` |
-| Generate a PDF | `/career-ops pdf` |
-| Batch evaluate | `/career-ops batch` |
-| Check tracker status | `/career-ops tracker` |
-| Fill application form | `/career-ops apply` |
+| Search for offers | Ask Codex to "scan portals" |
+| Process pending URLs | Ask Codex to "process `data/pipeline.md`" |
+| Generate a PDF | Ask Codex to "generate a tailored PDF for this JD" |
+| Batch evaluate | Run `batch/batch-runner.sh --agent codex` |
+| Check tracker status | Ask Codex to "summarize the tracker" |
+| Fill application form | Ask Codex to "help me fill this application form" |
 
 ## Verify Setup
 

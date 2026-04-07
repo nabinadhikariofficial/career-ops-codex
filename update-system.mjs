@@ -29,6 +29,7 @@ const RELEASES_API = 'https://api.github.com/repos/santifer/career-ops/releases/
 
 // System layer paths — ONLY these files get updated
 const SYSTEM_PATHS = [
+  'AGENTS.md',
   'modes/_shared.md',
   'modes/_profile.template.md',
   'modes/oferta.md',
@@ -44,8 +45,8 @@ const SYSTEM_PATHS = [
   'modes/project.md',
   'modes/tracker.md',
   'modes/training.md',
-  'modes/de/',
   'CLAUDE.md',
+  'config/profile.examples.yml',
   'generate-pdf.mjs',
   'merge-tracker.mjs',
   'verify-pipeline.mjs',
