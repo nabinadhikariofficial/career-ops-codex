@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Career-Ops Pipeline Diagram</title>
+  <desc id="desc">Visual explanation of the Career-Ops workflow from profile setup through portal scan, evaluation, PDF generation, tracker merge, and final application review.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f7fb"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16324f"/>
+      <stop offset="100%" stop-color="#245e8a"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fbff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#9db4c7" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 z" fill="#2f5673"/>
+    </marker>
+    <style>
+      .title { font: 700 42px Georgia, 'Times New Roman', serif; fill: #ffffff; }
+      .subtitle { font: 400 18px Georgia, 'Times New Roman', serif; fill: #d9e7f2; }
+      .section { font: 700 20px Georgia, 'Times New Roman', serif; fill: #17334d; }
+      .box-title { font: 700 21px Georgia, 'Times New Roman', serif; fill: #15324c; }
+      .box-text { font: 400 16px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #29465d; }
+      .small { font: 400 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #47657d; }
+      .pill { font: 700 13px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #24506e; letter-spacing: 0.08em; }
+      .path-label { font: 700 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #2f5673; }
+      .accent { fill: #d9ebf8; stroke: #9bbfda; stroke-width: 1.5; }
+      .box { fill: url(#box); stroke: #b9d1e5; stroke-width: 2; rx: 24; filter: url(#shadow); }
+      .flow { stroke: #2f5673; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 10 9; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="980" fill="url(#bg)"/>
+  <rect x="52" y="44" width="1496" height="128" rx="30" fill="url(#hero)" filter="url(#shadow)"/>
+  <text x="92" y="102" class="title">Career-Ops Pipeline</text>
+  <text x="92" y="136" class="subtitle">Fit-first workflow for scanning roles, evaluating them, generating tailored resumes, and maintaining a clean application tracker.</text>
+
+  <rect x="80" y="220" width="290" height="170" class="box"/>
+  <text x="108" y="262" class="box-title">1. Personal Source Of Truth</text>
+  <text x="108" y="295" class="box-text">`cv.md`</text>
+  <text x="108" y="322" class="box-text">`config/profile.yml`</text>
+  <text x="108" y="349" class="box-text">`modes/_profile.md`</text>
+  <text x="108" y="376" class="box-text">`article-digest.md`</text>
+
+  <rect x="80" y="470" width="290" height="210" class="box"/>
+  <text x="108" y="512" class="box-title">2. Add Jobs Into The System</text>
+  <text x="108" y="546" class="box-text">Option A: paste JD text or URL</text>
+  <text x="108" y="576" class="box-text">Option B: run portal scan</text>
+  <text x="108" y="606" class="box-text">Config lives in `portals.yml`</text>
+  <text x="108" y="636" class="box-text">Scan dedup lives in</text>
+  <text x="108" y="662" class="box-text">`data/scan-history.tsv`</text>
+
+  <rect x="460" y="215" width="320" height="190" class="box"/>
+  <text x="490" y="257" class="box-title">3. Pipeline Inbox</text>
+  <text x="490" y="291" class="box-text">All discovered or pasted roles land in</text>
+  <text x="490" y="319" class="box-text">`data/pipeline.md`</text>
+  <text x="490" y="355" class="box-text">Pending roles wait here until processed.</text>
+  <text x="490" y="383" class="small">Processed entries move to the lower section of the same file.</text>
+
+  <rect x="460" y="490" width="320" height="220" class="box"/>
+  <text x="490" y="532" class="box-title">4. Process Each Pending Role</text>
+  <text x="490" y="566" class="box-text">Fetch or verify the JD</text>
+  <text x="490" y="594" class="box-text">Detect archetype and fit</text>
+  <text x="490" y="622" class="box-text">Score the role from 1.0 to 5.0</text>
+  <text x="490" y="650" class="box-text">Decide: apply, stretch, skip, or discard</text>
+  <text x="490" y="686" class="small">This is driven by `modes/pipeline.md` and `modes/evaluate.md`.</text>
+
+  <rect x="870" y="185" width="300" height="160" class="box"/>
+  <text x="900" y="227" class="box-title">5A. Evaluation Report</text>
+  <text x="900" y="261" class="box-text">Write a markdown report with:</text>
+  <text x="900" y="289" class="box-text">A) Role summary</text>
+  <text x="900" y="317" class="box-text">B-F) Match, strategy, comp, CV plan, interview plan</text>
+  <text x="900" y="345" class="box-text">Saved in `reports/`</text>
+
+  <rect x="870" y="405" width="300" height="160" class="box"/>
+  <text x="900" y="447" class="box-title">5B. Tailored Resume PDF</text>
+  <text x="900" y="481" class="box-text">Generate a job-specific resume PDF</text>
+  <text x="900" y="509" class="box-text">using `main.tex` and `build-resume.sh`</text>
+  <text x="900" y="537" class="box-text">Saved in `output/`</text>
+
+  <rect x="870" y="625" width="300" height="160" class="box"/>
+  <text x="900" y="667" class="box-title">5C. Tracker Addition</text>
+  <text x="900" y="701" class="box-text">Write one TSV row into</text>
+  <text x="900" y="729" class="box-text">`batch/tracker-additions/`</text>
+  <text x="900" y="757" class="small">This is the safe path for adding new tracker entries.</text>
+
+  <rect x="1260" y="275" width="260" height="180" class="box"/>
+  <text x="1290" y="317" class="box-title">6. Canonical Tracker</text>
+  <text x="1290" y="351" class="box-text">`node merge-tracker.mjs` merges TSVs</text>
+  <text x="1290" y="379" class="box-text">into `data/applications.md`</text>
+  <text x="1290" y="415" class="box-text">Statuses stay canonical and deduped.</text>
+
+  <rect x="1260" y="560" width="260" height="180" class="box"/>
+  <text x="1290" y="602" class="box-title">7. Final Human Review</text>
+  <text x="1290" y="636" class="box-text">Read report</text>
+  <text x="1290" y="664" class="box-text">Review generated PDF</text>
+  <text x="1290" y="692" class="box-text">Decide whether to submit manually</text>
+  <text x="1290" y="720" class="small">The workflow should stop before final application submission.</text>
+
+  <rect x="540" y="795" width="560" height="110" rx="24" class="accent"/>
+  <text x="572" y="836" class="section">Quality Gates</text>
+  <text x="572" y="868" class="box-text">`node verify-pipeline.mjs` checks statuses, duplicates, report links, scores, and tracker hygiene after batch or large edits.</text>
+
+  <path d="M370 305 C415 305 420 305 460 305" class="flow"/>
+  <path d="M370 575 C415 575 420 575 460 575" class="flow"/>
+  <path d="M620 405 C620 445 620 445 620 490" class="flow"/>
+
+  <path d="M780 565 C825 565 825 265 870 265" class="flow"/>
+  <path d="M780 600 C825 600 825 485 870 485" class="flow"/>
+  <path d="M780 635 C825 635 825 705 870 705" class="flow"/>
+
+  <path d="M1170 705 C1215 705 1215 365 1260 365" class="flow"/>
+  <path d="M1520 455 C1548 455 1548 560 1520 560" class="flow dashed"/>
+
+  <path d="M1390 455 C1390 500 1390 500 1390 560" class="flow"/>
+  <path d="M760 825 C760 760 760 760 620 710" class="flow dashed"/>
+
+  <rect x="392" y="286" width="46" height="26" rx="13" class="accent"/>
+  <text x="403" y="304" class="pill">SCAN</text>
+
+  <rect x="808" y="548" width="46" height="26" rx="13" class="accent"/>
+  <text x="820" y="566" class="pill">A-F</text>
+
+  <rect x="1188" y="689" width="52" height="26" rx="13" class="accent"/>
+  <text x="1197" y="707" class="pill">MERGE</text>
+
+  <text x="1215" y="523" class="path-label">review before submit</text>
+  <text x="818" y="745" class="path-label">tracker TSV</text>
+  <text x="810" y="330" class="path-label">report</text>
+  <text x="810" y="495" class="path-label">pdf</text>
+</svg>

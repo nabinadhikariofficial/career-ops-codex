@@ -24,18 +24,23 @@ var (
 	reBatchID        = regexp.MustCompile(`(?m)^\*\*Batch ID:\*\*\s*(\d+)`)
 )
 
+func firstExistingPath(base string, candidates ...string) string {
+	for _, rel := range candidates {
+		path := filepath.Join(base, rel)
+		if _, err := os.Stat(path); err == nil {
+			return path
+		}
+	}
+	return filepath.Join(base, candidates[0])
+}
+
 // ParseApplications reads applications.md and returns parsed applications.
 // It tries both {path}/applications.md and {path}/data/applications.md for compatibility.
 func ParseApplications(careerOpsPath string) []model.CareerApplication {
-	filePath := filepath.Join(careerOpsPath, "applications.md")
+	filePath := firstExistingPath(careerOpsPath, "applications.md", "data/applications.md")
 	content, err := os.ReadFile(filePath)
 	if err != nil {
-		// Fallback: try data/ subdirectory
-		filePath = filepath.Join(careerOpsPath, "data", "applications.md")
-		content, err = os.ReadFile(filePath)
-		if err != nil {
-			return nil
-		}
+		return nil
 	}
 
 	lines := strings.Split(string(content), "\n")
@@ -162,7 +167,7 @@ func ParseApplications(careerOpsPath string) []model.CareerApplication {
 
 // loadBatchInputURLs reads batch-input.tsv and returns a map of batch ID -> job URL.
 func loadBatchInputURLs(careerOpsPath string) map[string]string {
-	inputPath := filepath.Join(careerOpsPath, "batch", "batch-input.tsv")
+	inputPath := firstExistingPath(careerOpsPath, "batch/batch-input.tsv")
 	inputData, err := os.ReadFile(inputPath)
 	if err != nil {
 		return nil
@@ -204,7 +209,7 @@ type batchEntry struct {
 // matching as fallback for failed/missing jobs.
 func loadJobURLs(careerOpsPath string) map[string]string {
 	// Read batch-input.tsv: id \t url \t source \t notes
-	inputPath := filepath.Join(careerOpsPath, "batch", "batch-input.tsv")
+	inputPath := firstExistingPath(careerOpsPath, "batch/batch-input.tsv")
 	inputData, err := os.ReadFile(inputPath)
 	if err != nil {
 		return nil
@@ -248,7 +253,7 @@ func loadJobURLs(careerOpsPath string) map[string]string {
 	}
 
 	// Read batch-state.tsv: id \t url \t status \t ... \t report_num \t ...
-	statePath := filepath.Join(careerOpsPath, "batch", "batch-state.tsv")
+	statePath := firstExistingPath(careerOpsPath, "batch/batch-state.tsv")
 	stateData, err := os.ReadFile(statePath)
 	if err != nil {
 		return nil
@@ -280,7 +285,7 @@ func loadJobURLs(careerOpsPath string) map[string]string {
 
 // enrichFromScanHistory fills JobURL from scan-history.tsv by matching company name.
 func enrichFromScanHistory(careerOpsPath string, apps []model.CareerApplication) {
-	scanPath := filepath.Join(careerOpsPath, "scan-history.tsv")
+	scanPath := firstExistingPath(careerOpsPath, "scan-history.tsv", "data/scan-history.tsv")
 	scanData, err := os.ReadFile(scanPath)
 	if err != nil {
 		return
@@ -351,7 +356,7 @@ func normalizeCompany(name string) string {
 // enrichAppURLsByCompany fills in JobURL for apps that didn't get one via report_num mapping.
 // It matches by company name from batch-input.tsv notes.
 func enrichAppURLsByCompany(careerOpsPath string, apps []model.CareerApplication) {
-	inputPath := filepath.Join(careerOpsPath, "batch", "batch-input.tsv")
+	inputPath := firstExistingPath(careerOpsPath, "batch/batch-input.tsv")
 	inputData, err := os.ReadFile(inputPath)
 	if err != nil {
 		return
@@ -537,7 +542,7 @@ func LoadReportSummary(careerOpsPath, reportPath string) (archetype, tldr, remot
 
 // UpdateApplicationStatus updates the status of an application in applications.md.
 func UpdateApplicationStatus(careerOpsPath string, app model.CareerApplication, newStatus string) error {
-	filePath := filepath.Join(careerOpsPath, "applications.md")
+	filePath := firstExistingPath(careerOpsPath, "applications.md", "data/applications.md")
 	content, err := os.ReadFile(filePath)
 	if err != nil {
 		return err

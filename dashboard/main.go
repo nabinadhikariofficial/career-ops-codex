@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -115,11 +116,31 @@ func (m appModel) View() string {
 	return m.pipeline.View()
 }
 
+func resolveCareerOpsPath(pathFlag string) string {
+	candidates := []string{pathFlag}
+	if pathFlag == "." {
+		candidates = append(candidates, "..")
+	}
+
+	for _, candidate := range candidates {
+		appsPath := filepath.Join(candidate, "data", "applications.md")
+		if _, err := os.Stat(appsPath); err == nil {
+			return candidate
+		}
+		legacyPath := filepath.Join(candidate, "applications.md")
+		if _, err := os.Stat(legacyPath); err == nil {
+			return candidate
+		}
+	}
+
+	return pathFlag
+}
+
 func main() {
 	pathFlag := flag.String("path", ".", "Path to career-ops directory")
 	flag.Parse()
 
-	careerOpsPath := *pathFlag
+	careerOpsPath := resolveCareerOpsPath(*pathFlag)
 
 	// Load applications
 	apps := data.ParseApplications(careerOpsPath)
