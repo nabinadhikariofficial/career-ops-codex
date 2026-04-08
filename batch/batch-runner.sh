@@ -16,6 +16,7 @@ TRACKER_DIR="$BATCH_DIR/tracker-additions"
 REPORTS_DIR="$PROJECT_DIR/reports"
 APPLICATIONS_FILE="$PROJECT_DIR/data/applications.md"
 LOCK_FILE="$BATCH_DIR/batch-runner.pid"
+STATE_LOCK_DIR="$BATCH_DIR/.state-lock"
 
 # Defaults
 PARALLEL=1
@@ -125,6 +126,33 @@ release_lock() {
 
 trap release_lock EXIT
 
+acquire_state_lock() {
+  local attempts=0
+  while ! mkdir "$STATE_LOCK_DIR" 2>/dev/null; do
+    local owner_pid=""
+    if [[ -f "$STATE_LOCK_DIR/pid" ]]; then
+      owner_pid=$(cat "$STATE_LOCK_DIR/pid" 2>/dev/null || true)
+    fi
+
+    if [[ -n "$owner_pid" ]] && ! kill -0 "$owner_pid" 2>/dev/null; then
+      rm -rf "$STATE_LOCK_DIR"
+      continue
+    fi
+
+    attempts=$((attempts + 1))
+    if (( attempts >= 300 )); then
+      echo "ERROR: Timed out waiting for batch state lock" >&2
+      return 1
+    fi
+    sleep 0.1
+  done
+  printf '%s\n' "$$" > "$STATE_LOCK_DIR/pid"
+}
+
+release_state_lock() {
+  rm -rf "$STATE_LOCK_DIR"
+}
+
 # Validate prerequisites
 check_prerequisites() {
   resolve_agent_cli
@@ -174,7 +202,7 @@ get_retries() {
 }
 
 # Calculate next report number
-next_report_num() {
+next_report_num_unsafe() {
   local max_num=0
   if [[ -d "$REPORTS_DIR" ]]; then
     for f in "$REPORTS_DIR"/*.md; do
@@ -202,14 +230,14 @@ next_report_num() {
 }
 
 # Update or insert state for an offer
-update_state() {
+update_state_unsafe() {
   local id="$1" url="$2" status="$3" started="$4" completed="$5" report_num="$6" score="$7" error="$8" retries="$9"
 
   if [[ ! -f "$STATE_FILE" ]]; then
     init_state
   fi
 
-  local tmp="$STATE_FILE.tmp"
+  local tmp="$STATE_FILE.$$.$RANDOM.tmp"
   local found=false
 
   # Write header
@@ -236,6 +264,35 @@ update_state() {
   mv "$tmp" "$STATE_FILE"
 }
 
+update_state() {
+  acquire_state_lock
+  if ! update_state_unsafe "$@"; then
+    release_state_lock
+    return 1
+  fi
+  release_state_lock
+}
+
+reserve_processing_slot() {
+  local id="$1" url="$2" started="$3"
+
+  acquire_state_lock
+  init_state
+
+  local retries
+  retries=$(get_retries "$id")
+  local report_num
+  report_num=$(next_report_num_unsafe)
+
+  if ! update_state_unsafe "$id" "$url" "processing" "$started" "-" "$report_num" "-" "-" "$retries"; then
+    release_state_lock
+    return 1
+  fi
+  release_state_lock
+
+  printf '%s\t%s\n' "$report_num" "$retries"
+}
+
 # Extract the first numeric score from a worker output file.
 extract_score() {
   local file="$1"
@@ -247,20 +304,20 @@ extract_score() {
 process_offer() {
   local id="$1" url="$2" source="$3" notes="$4"
 
-  local report_num
-  report_num=$(next_report_num)
   local date
   date=$(date +%Y-%m-%d)
   local started_at
   started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-  local retries
-  retries=$(get_retries "$id")
   local jd_file="/tmp/batch-jd-${id}.txt"
 
-  echo "--- Processing offer #$id: $url (report $report_num, attempt $((retries + 1)))"
+  local reservation
+  reservation=$(reserve_processing_slot "$id" "$url" "$started_at")
+  local report_num
+  report_num=$(printf '%s' "$reservation" | cut -f1)
+  local retries
+  retries=$(printf '%s' "$reservation" | cut -f2)
 
-  # Mark as in-progress
-  update_state "$id" "$url" "processing" "$started_at" "-" "$report_num" "-" "-" "$retries"
+  echo "--- Processing offer #$id: $url (report $report_num, attempt $((retries + 1)))"
 
   # Build the prompt with placeholders replaced
   local prompt
